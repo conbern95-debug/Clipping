@@ -1,17 +1,14 @@
-# ClipForge AI - browser MVP
+# ClipForge AI V2
 
-A free, open-source Streamlit prototype. Upload a video you own or are licensed to reuse. It transcribes speech, selects non-overlapping highlight candidates using a basic heuristic, crops to 9:16, burns subtitles, and provides MP4 downloads.
+Browser prototype with YouTube URL input for footage you are authorised to download and reuse, upload fallback, speech transcription, basic highlight selection, a templated original-commentary prompt, British synthetic narration using Edge TTS, 9:16 centre-crop, burned-in source subtitles and MP4 downloads.
 
-## Deploy online
-1. Create a GitHub repository and upload `app.py`, `requirements.txt`, and `packages.txt` from this folder.
-2. Deploy the repository using Streamlit Community Cloud, selecting `app.py` as the entrypoint.
-3. Open the app URL in your browser and upload a short video to test.
+## Upgrade existing Streamlit app
+Replace `app.py`, `requirements.txt` and `packages.txt` in the root of your existing GitHub repository with these files. Streamlit Cloud should redeploy automatically. No API key required for this prototype, but Edge TTS uses an online speech service and may be rate-limited or change.
 
-Free hosting has CPU, memory, storage, runtime and upload limits; longer videos and multiple renders may time out. Do not upload confidential content. Check company policy before using a company-managed device for a personal project.
-
-## Limitations
-- No direct YouTube download, channel discovery, or automatic posting.
-- The selection heuristic is not an AI virality predictor.
-- Center crop only, not face tracking.
-- No guarantee of monetisation or copyright eligibility.
-- Free cloud hosting may not handle long-form videos. Consider a paid worker or local processing later.
+## Important limitations
+- **Not fully autonomous commentary:** The script is a generic template; the transcript does not feed an LLM. The app displays a draft but does not dynamically regenerate voice from edits to the displayed text. Meaningful, accurate original commentary must be created/reviewed before publishing.
+- The clip scoring is a basic transcript heuristic, not a virality prediction.
+- YouTube downloading is best effort via yt-dlp, can fail on cloud IPs, and must only be used where authorised and consistent with platform terms.
+- Free cloud hosting may fail for longer uploads, memory-intensive transcription or rendering.
+- Audio mixing requires source audio. The AI narration overlays the original speech; subtitles are from the original source, not the AI narration.
+- No face tracking or auto-posting. Rights and monetisation eligibility are not guaranteed.
